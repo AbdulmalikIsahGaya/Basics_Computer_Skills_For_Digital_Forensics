@@ -34,61 +34,71 @@ Forensic disk imaging preserves a bit-for-bit representation of the examined med
 
 ### Figure 01. Evidence preparation and file creation
 
-![Figure 01: Evidence preparation and file creation](evidence_screenshots/screenshot_01.png)
+<img width="268" height="140" alt="Capture" src="https://github.com/user-attachments/assets/8dbda68c-0299-4da8-8743-af198549736f" />
+
 
 **Evidence summary:** The trainee created the working folder and opened `Abdulmalik_Isah_Gaya.txt` for editing. The `touch` commands also created `test_image.jpg` and `test_document.pdf`; these commands alone create empty files, not valid image or PDF content. The screenshot does not establish that these files were copied into the forensic image.
 
 ### Figure 02. Evidence text file listing
 
-![Figure 02: Evidence text file listing](evidence_screenshots/screenshot_02.png)
+<img width="513" height="73" alt="Capture1" src="https://github.com/user-attachments/assets/2319cac0-73e9-40d3-9853-0d9d862fe862" />
+
 
 **Evidence summary:** The listing confirms `Abdulmalik_Isah_Gaya.txt` exists inside `/tmp/myusb/CIP-B102-Lab4-Evidence/` and is 169 bytes. This supports preparation of the required named evidence file, although it does not by itself prove a physical USB was used.
 
 ### Figure 03. FAT filesystem preparation and loop mounting
 
-![Figure 03: FAT filesystem preparation and loop mounting](evidence_screenshots/screenshot_03.png)
+<img width="382" height="216" alt="Capture2" src="https://github.com/user-attachments/assets/c9dd62fb-b315-4c82-97de-f8d7515abe7b" />
+
 
 **Evidence summary:** `mkfs.vfat test_usb.img` formatted a disk-image file as FAT; the image was then loop-mounted at `/tmp/myusb`, and the required evidence directory was created. The visible commands indicate a **file-backed virtual test medium**, not direct preparation of an attached physical USB.
 
 ### Figure 04. Disk identification with fdisk
 
-![Figure 04: Disk identification with fdisk](evidence_screenshots/screenshot_04.png)
+<img width="379" height="215" alt="fdisk_show" src="https://github.com/user-attachments/assets/c7a6fa67-b391-40db-a0de-11b4657eafe0" />
+
 
 **Evidence summary:** An unprivileged `fdisk -l` returned a permission error. `sudo fdisk -l` subsequently listed `/dev/sda` as an approximately 80.09 GiB VMware virtual disk. This screenshot does **not** identify a USB drive; `/dev/sda` must not be assumed to be the USB acquisition source.
 
 ### Figure 05. Working directory and acquisition artifacts
 
-![Figure 05: Working directory and acquisition artifacts](evidence_screenshots/screenshot_05.png)
+<img width="616" height="163" alt="ls-lh" src="https://github.com/user-attachments/assets/a0623f60-f9b0-4fe4-bb63-19c69df37cf8" />
+
 
 **Evidence summary:** The directory listing shows `test_usb.img` (64 MB) and `CIPB102_Lab4_Abdulmalik_Isah_Gaya_USB.dd` (64 MB), alongside the evidence text file and other artifacts. Equal file sizes are consistent with a full-size copy but do not prove identical bytes.
 
 ### Figure 06. dcfldd acquisition and MD5 logging
 
-![Figure 06: dcfldd acquisition and MD5 logging](evidence_screenshots/screenshot_06.png)
+<img width="791" height="228" alt="md5sum" src="https://github.com/user-attachments/assets/336b4bc1-8257-4f9b-8581-7fab371abc39" />
+
 
 **Evidence summary:** The command `sudo dcfldd if=test_usb.img of=CIPB102_Lab4_Abdulmalik_Isah_Gaya_USB.dd bs=512 md5log=md5.txt conv=noerror,sync status=progress` is shown. The output reports 131,072 blocks written and an MD5 log; this demonstrates an imaging attempt from a **source image file** to a destination `.dd` file.
 
 ### Figure 07. MD5 and SHA-256 comparison
 
-![Figure 07: MD5 and SHA-256 comparison](evidence_screenshots/screenshot_07.png)
+<img width="773" height="215" alt="mdandshasum" src="https://github.com/user-attachments/assets/181d3c43-05f0-4c90-9533-2e97ae877900" />
+
 
 **Evidence summary:** The screenshot shows **different MD5 values** for `test_usb.img` and the acquired `.dd` file, and **different SHA-256 values** as well. Consequently, the acquisition **fails the required source-versus-image hash integrity test**. The logged MD5 matching the destination MD5 does not resolve the source mismatch. Exact hash strings should be copied directly from the terminal output before final submission.
 
 ### Figure 08. Acquisition output and file inventory
 
-![Figure 08: Acquisition output and file inventory](evidence_screenshots/screenshot_08.png)
+<img width="794" height="281" alt="partc" src="https://github.com/user-attachments/assets/af57385e-e011-4edc-b1b2-493d7b9c3c0a" />
+
 
 **Evidence summary:** The acquisition output again shows `dcfldd` writing 131,072 blocks (64 MB) and lists the resulting `.dd` file. This corroborates the output artifact but does not establish source integrity, physical USB identity, or a successful source/image hash match.
 
 ### Figure 09. Read-only image validation and evidence contents
 
-![Figure 09: Read-only image validation and evidence contents](evidence_screenshots/screenshot_09.png)
+<img width="670" height="308" alt="parte" src="https://github.com/user-attachments/assets/d7847cc0-6f06-4895-9fa2-9bc114015acb" />
+
 
 **Evidence summary:** The acquired `.dd` image was mounted with `sudo mount -o ro,loop ... /tmp/check`. Recursive listing shows `CIP-B102-Lab4-Evidence/Abdulmalik_Isah_Gaya.txt`. The file content visibly includes the student name, registration number `C11FCDF2617171`, date `16 December 2026`, and the controlled-acquisition statement. This satisfies the expected-file presence check for the **image examined**.
 
 ### Figure 10. Evidence directory listing and unmounting
 
-![Figure 10: Evidence directory listing and unmounting](evidence_screenshots/screenshot_10.png)
+<img width="477" height="116" alt="umount" src="https://github.com/user-attachments/assets/1676561f-8e3f-4faa-9cc8-c7ed1ac8f74d" />
+
 
 **Evidence summary:** The evidence directory was listed and the source loop mount `/tmp/myusb` was unmounted. This is a useful cleanup step; the screenshot does not show a separate unmount of `/tmp/check`.
 
