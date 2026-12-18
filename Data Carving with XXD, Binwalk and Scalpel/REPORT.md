@@ -29,127 +29,148 @@ Normal filesystem access depends on directory entries, allocation records and ot
 
 ### Figure 01 — Scalpel audit: carved file inventory
 
-![Figure 01: Scalpel audit: carved file inventory](lab3_screenshots/screenshot_01.png)
+<img width="792" height="290" alt="scalpel18" src="https://github.com/user-attachments/assets/7f04ff8f-d2a5-4a01-9067-5617bc8e49e6" />
+
 
 **Analysis:** The Scalpel audit lists JPEG-named recovered artifacts with start positions, lengths and source `usb_fat_carving.001`. The screenshot supports an inventory of 17 entries, not confirmation that every recovered image is intact.
 
 ### Figure 02 — 7z archive identification and initial hashes
 
-![Figure 02: 7z archive identification and initial hashes](lab3_screenshots/screenshot_02.png)
+<img width="543" height="295" alt="120md5andshasum16" src="https://github.com/user-attachments/assets/92db1028-e4fc-477f-b78c-d7f292335574" />
+
 
 **Analysis:** `file 120M*` identifies `120M.7z` as a 7-Zip archive. MD5 and SHA-256 were calculated for the archive; attempting `sha256` first failed because the correct standard command is `sha256sum`. Hashing the `120M` directory itself produced an expected directory error.
 
 ### Figure 03 — Binwalk scan of DD evidence
 
-![Figure 03: Binwalk scan of DD evidence](lab3_screenshots/screenshot_03.png)
+<img width="463" height="85" alt="binwalk14" src="https://github.com/user-attachments/assets/0a84c01c-9005-49df-b0ec-9424ce68a62e" />
+
 
 **Analysis:** `binwalk Ch01InChap01.dd` produced column headings without reported signature hits. This is a negative scan result for that file under the shown settings, not proof that no embedded content exists.
 
 ### Figure 04 — Carved JPEG preview and opening error
 
-![Figure 04: Carved JPEG preview and opening error](lab3_screenshots/screenshot_04.png)
+<img width="787" height="343" alt="display21" src="https://github.com/user-attachments/assets/4b63ba1f-7542-4a60-9987-1cde5739fe24" />
+
 
 **Analysis:** A carved JPEG is displayed with an ImageMagick viewer. A subsequent `display` command reports a missing file, indicating a path or filename issue. The successful preview establishes that at least one carved image was viewable; the error should be retained in the audit trail.
 
 ### Figure 05 — JPEG metadata-related strings
 
-![Figure 05: JPEG metadata-related strings](lab3_screenshots/screenshot_05.png)
+<img width="785" height="239" alt="findings_2_6" src="https://github.com/user-attachments/assets/46c775be-4653-490b-b54b-9231a174da88" />
+
 
 **Analysis:** `strings` filtered `J_ub_law.jpg` for camera, software and date-like terms. The resulting `findings.txt` shows `NIKON CORPORATION`, `NIKON D4`, Adobe/Photoshop references and timestamp-like strings. These are file-embedded strings, not independent proof of capture date or authorship.
 
 ### Figure 06 — Additional Adobe strings
 
-![Figure 06: Additional Adobe strings](lab3_screenshots/screenshot_06.png)
+<img width="467" height="86" alt="findings_3_6" src="https://github.com/user-attachments/assets/77f29871-e935-429f-9860-a0822113ba5b" />
+
 
 **Analysis:** Additional JPEG strings include `Copyright 1999 Adobe Systems Incorporated`, `Adobe RGB (1998)` and `Adobe`. These indicate software/color-profile-related text; they do not establish the identity of a photographer.
 
 ### Figure 07 — TSK directory enumeration
 
-![Figure 07: TSK directory enumeration](lab3_screenshots/screenshot_07.png)
+<img width="382" height="184" alt="fls9" src="https://github.com/user-attachments/assets/255a3e6c-6c1a-4fbf-89a6-e9cc9ce7e796" />
+
 
 **Analysis:** `fls Ch01InChap01.dd` enumerates FAT directory entries. Deleted entries include `Billing Letter.doc` (8), `confirmation.txt` (11), `letter1.txt` (15), and `Regrets.doc` (17). `Income.xls` is shown at entry 13.
 
 ### Figure 08 — FAT12 filesystem statistics
 
-![Figure 08: FAT12 filesystem statistics](lab3_screenshots/screenshot_08.png)
+<img width="308" height="334" alt="fsstat_1_8" src="https://github.com/user-attachments/assets/d7fb8fd0-c8e3-4418-8cd5-4042feed04d9" />
+
 
 **Analysis:** `fsstat` identifies FAT12 and shows the image filesystem layout: boot sector 0, FAT copies at sectors 1–9 and 10–18, root directory 19–32 and cluster area 33–2879.
 
 ### Figure 09 — TSK allocation and sector information
 
-![Figure 09: TSK allocation and sector information](lab3_screenshots/screenshot_09.png)
+<img width="375" height="227" alt="fsstat_2_8" src="https://github.com/user-attachments/assets/f083bfb1-5baa-492d-86a2-c642b1b9c4c2" />
+
 
 **Analysis:** The continued `fsstat` output records 512-byte sectors and 512-byte clusters, plus FAT chain examples. These values are specific to `Ch01InChap01.dd` and must not be reused as USB partition offsets.
 
 ### Figure 10 — JPEG SOI and EOI inspection
 
-![Figure 10: JPEG SOI and EOI inspection](lab3_screenshots/screenshot_10.png)
+<img width="527" height="218" alt="headAndTail3" src="https://github.com/user-attachments/assets/87a2fa94-729c-47cc-ac65-87dfe33d8a17" />
+
 
 **Analysis:** `xxd J_ub_law.jpg | head -5` begins with `FF D8 FF E1` and an Exif marker; the tail ends in `FF D9`. These are the JPEG start-of-image and end-of-image markers, respectively.
 
 ### Figure 11 — Raw DD image characteristics
 
-![Figure 11: Raw DD image characteristics](lab3_screenshots/screenshot_11.png)
+<img width="362" height="136" alt="imgsta7" src="https://github.com/user-attachments/assets/eb906de0-e9c6-42d0-9dd2-dce74c3b15ce" />
+
 
 **Analysis:** `img_stat Ch01InChap01.dd` identifies a raw image of 1,474,560 bytes with 512-byte sectors. This characterizes the DD evidence independently of the 120 MB USB carving image.
 
 ### Figure 12 — Deleted-file inode metadata
 
-![Figure 12: Deleted-file inode metadata](lab3_screenshots/screenshot_12.png)
+<img width="394" height="228" alt="istat13" src="https://github.com/user-attachments/assets/89f55d40-2723-4324-94fc-c2b273a517ae" />
+
 
 **Analysis:** `istat Ch01InChap01.dd 11` shows an unallocated directory entry for `confirmation.txt`, size 227 bytes, with data at sector 284 and recorded timestamps. Deleted metadata can be stale and should be interpreted cautiously.
 
 ### Figure 13 — Baseline hashes of supplied evidence
 
-![Figure 13: Baseline hashes of supplied evidence](lab3_screenshots/screenshot_13.png)
+<img width="602" height="265" alt="mdAndshasum" src="https://github.com/user-attachments/assets/ca258c87-dd40-46ee-9b4e-59e01127281a" />
+
 
 **Analysis:** The working directory listing and `md5sum`/`sha256sum` commands demonstrate baseline hashing of `Ch01InChap01.dd`, `J_ub_law.jpg`, and `120M.7z`. The screenshot preserves the digest outputs; their values should be transcribed directly rather than guessed.
 
 ### Figure 14 — TSK file content recovery
 
-![Figure 14: TSK file content recovery](lab3_screenshots/screenshot_14.png)
+<img width="461" height="156" alt="recoveredFile12" src="https://github.com/user-attachments/assets/630cb35e-86c2-4994-b12c-9a52bd1d1c50" />
+
 
 **Analysis:** `icat` accesses file content using the inode/directory-entry number identified by TSK. This demonstrates logical recovery where a usable metadata reference remains, complementing signature-based carving.
 
 ### Figure 15 — JPEG reconstruction hash comparison
 
-![Figure 15: JPEG reconstruction hash comparison](lab3_screenshots/screenshot_15.png)
+<img width="793" height="226" alt="reverse4" src="https://github.com/user-attachments/assets/706a6e9a-ae06-4afb-8c49-8be3bfb42cc7" />
+
 
 **Analysis:** The original `J_ub_law.jpg` and reconstructed `J_ub_law_reverse.jpg` have matching MD5 values in the screenshot (`83a360ac7f7e0ca318e5bfe39f95f137`). The screenshot does not visibly demonstrate a SHA-256 comparison of this pair; that requirement remains to be documented.
 
 ### Figure 16 — Scalpel carving execution
 
-![Figure 16: Scalpel carving execution](lab3_screenshots/screenshot_16.png)
+<img width="792" height="290" alt="scalpel18" src="https://github.com/user-attachments/assets/624dbca7-4040-4e9a-8f0e-1e07fc040d64" />
+
 
 **Analysis:** `scalpel 120M/usb_fat_carving.001 -o output` processes the approximately 119 MB image and reports 17 carved files, including two JPEG signature classes (8 and 9 matches). This confirms execution and candidate recovery, not full integrity validation of each artifact.
 
 ### Figure 17 — Carved directory and audit log
 
-![Figure 17: Carved directory and audit log](lab3_screenshots/screenshot_17.png)
+<img width="643" height="343" alt="scalpelOUTPUT19" src="https://github.com/user-attachments/assets/11278ab5-f3b8-41bc-9391-c29c15bc727c" />
+
 
 **Analysis:** The output directory contains `audit.txt` and two JPEG subdirectories. The audit records Scalpel 1.60, the input image, command, output path and recovered filenames. This is the primary reproducibility record for the carving run.
 
 ### Figure 18 — Consolidated TSK output
 
-![Figure 18: Consolidated TSK output](lab3_screenshots/screenshot_18.png)
+<img width="348" height="247" alt="TSK" src="https://github.com/user-attachments/assets/d4b10265-08e9-4b82-a119-b01c72060157" />
+
 
 **Analysis:** A saved `TSK.txt` report shows image and filesystem examination outputs. Retaining command outputs in a text log supports independent review beyond screenshots.
 
 ### Figure 19 — Detailed FAT layout evidence
 
-![Figure 19: Detailed FAT layout evidence](lab3_screenshots/screenshot_19.png)
+<img width="348" height="325" alt="TSK_2_11" src="https://github.com/user-attachments/assets/cbada8ef-d4f1-4e4c-aec6-f5cf029686a3" />
+
 
 **Analysis:** The continued filesystem report documents FAT sectors, cluster area and metadata ranges. The layout helps locate file data units and interpret `blkcat` results without relying on assumed block addresses.
 
 ### Figure 20 — Binary reconstruction byte comparison
 
-![Figure 20: Binary reconstruction byte comparison](lab3_screenshots/screenshot_20.png)
+<img width="523" height="57" alt="verify5" src="https://github.com/user-attachments/assets/a99c2cfa-d85f-4a23-8ed9-91a1160f5100" />
+
 
 **Analysis:** `cmp J_ub_law.jpg J_ub_law_reverse.jpg && echo "FILES ARE IDENTICAL"` returns `FILES ARE IDENTICAL`. This is strong evidence of byte-for-byte equivalence between the original and reconstructed JPEG, assuming both named files are the intended artifacts.
 
 ### Figure 21 — USB image hash and partition table
 
-![Figure 21: USB image hash and partition table](lab3_screenshots/screenshot_21.png)
+<img width="722" height="271" alt="verifySHAMMD5_17" src="https://github.com/user-attachments/assets/8acab20c-fe15-4e86-adce-11ecfb9961bf" />
+
 
 **Analysis:** `md5sum` and `sha256sum` were run on `120M/usb_fat_carving.001`. `mmls` identifies a DOS partition table with a FAT16 partition beginning at sector **128** (512-byte sectors). This confirms the offset for this image; it is not an assumption copied from the lecture.
 
@@ -161,7 +182,9 @@ Normal filesystem access depends on directory entries, allocation records and ot
 
 ### Figure 23 — 7z archive extraction
 
-![Figure 23: 7z archive extraction](lab3_screenshots/screenshot_23.png)
+<img width="529" height="354" alt="xtraction15" src="https://github.com/user-attachments/assets/23b0c45b-f469-4abf-a6d3-c1d587f04ba9" />
+
+
 
 **Analysis:** `7z x 120M.7z` completed with `Everything is Ok`, extracting two files under one folder. This demonstrates successful archive unpacking before TSK and Scalpel analysis.
 
