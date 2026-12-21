@@ -34,7 +34,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 01. Evidence workspace and original BMP hash
 
-![Screenshot 01](lab4_screenshot_01.png)
+<img width="728" height="151" alt="ls_sha256_1" src="https://github.com/user-attachments/assets/67732d93-668d-47a1-9bd9-8e4d08d5b2d2" />
+
 
 **Observation:** Workspace CIP-B102-Lab4-Evidence is created. The original carrier tower_original_image_for_lab.bmp is preserved and SHA-256 calculated.
 
@@ -42,7 +43,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 02. Secret evidence creation and SHA-256
 
-![Screenshot 02](lab4_screenshot_02.png)
+<img width="562" height="216" alt="secretfile_creation_2" src="https://github.com/user-attachments/assets/04386fad-c9ec-4eab-a08a-a950e346a443" />
+
 
 **Observation:** secret.txt contains the student name and a controlled message. SHA-256 is recorded. The screenshot does not show the required explicit ICDFA lab confirmation.
 
@@ -50,7 +52,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 03. Steghide embedding and image hashes
 
-![Screenshot 03](lab4_screenshot_03.png)
+<img width="785" height="141" alt="hidesecretfile_3" src="https://github.com/user-attachments/assets/8ff4b2fa-ddb1-4c5e-8d3d-011ede7b14e0" />
+
 
 **Observation:** Steghide embeds secret.txt into tower_image_for_lab.bmp with password 1234. Original and stego SHA-256 values differ, supporting that file contents changed.
 
@@ -58,7 +61,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 04. Extraction, verification and matching hashes
 
-![Screenshot 04](lab4_screenshot_04.png)
+<img width="751" height="316" alt="extracted_4" src="https://github.com/user-attachments/assets/e1ddc424-f9c6-4d38-9860-d266f8d24de4" />
+
 
 **Observation:** An initial extraction attempt fails, then a corrected extraction succeeds. diff produces no differences and the two SHA-256 values match.
 
@@ -66,7 +70,9 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 05. Image sizes, hashes and initial byte comparison
 
-![Screenshot 05](lab4_screenshot_05.png)
+<img width="712" height="291" alt="verifyLs_4_1" src="https://github.com/user-attachments/assets/3b936406-78e0-48ae-8643-2d16a443257d" />
+
+
 
 **Observation:** Both BMPs are shown as approximately 8.9 MB; hashes differ. The initial hexadecimal header bytes are displayed for the original.
 
@@ -74,7 +80,9 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 06. Hexadecimal and readable strings inspection
 
-![Screenshot 06](lab4_screenshot_06.png)
+<img width="793" height="273" alt="verifyLs_4_2" src="https://github.com/user-attachments/assets/37dd7c0f-6be6-4192-b2ca-df3b9b17f1fc" />
+
+
 
 **Observation:** Hex and strings commands inspect the stego image and original image. Readable strings alone do not prove the absence or presence of hidden content.
 
@@ -82,7 +90,9 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 07. Stego image strings inspection
 
-![Screenshot 07](lab4_screenshot_07.png)
+<img width="793" height="351" alt="verifyLs_4_3" src="https://github.com/user-attachments/assets/a32ee49a-54a9-4c43-8324-465d39bd162f" />
+
+
 
 **Observation:** The stego image is inspected using strings; much output appears binary-like. This is not a reliable standalone detection method.
 
@@ -90,7 +100,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 08. Dictionary preparation and StegSeek availability
 
-![Screenshot 08](lab4_screenshot_08.png)
+<img width="549" height="301" alt="stegseek_6" src="https://github.com/user-attachments/assets/4f5fc9ac-4adb-4b85-99de-202db9e720ff" />
+
 
 **Observation:** A short wordlist includes 1234. StegSeek is initially unavailable, and the installation prompt is shown.
 
@@ -98,7 +109,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 09. Known-password recovery using StegSeek
 
-![Screenshot 09](lab4_screenshot_09.png)
+<img width="441" height="203" alt="stegseekout_7" src="https://github.com/user-attachments/assets/ee7c5c74-101b-4e62-858c-97632b5e29f8" />
+
 
 **Observation:** StegSeek 0.6 finds passphrase 1234 and extracts the original secret.txt into a .out file; recovered message is displayed.
 
@@ -106,7 +118,8 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 10. Independent hidden note and embedding
 
-![Screenshot 10](lab4_screenshot_10.png)
+<img width="794" height="336" alt="task_1" src="https://github.com/user-attachments/assets/83ea29ab-066c-43b8-89f4-3a462b9db43b" />
+
 
 **Observation:** Independent note explains steganography and forensic relevance. It is embedded into abdulmalik_stego.bmp with a separate password.
 
@@ -114,7 +127,7 @@ The screenshot record supports successful Steghide embedding/extraction and both
 
 ### Figure 11. Independent note integrity and password recovery
 
-![Screenshot 11](lab4_screenshot_11.png)
+<img width="770" height="61" alt="task_2" src="https://github.com/user-attachments/assets/e71c7bbf-8f2b-400c-9dde-5a608a71856e" />
 
 **Observation:** Original and extracted independent note SHA-256 values match. StegSeek 0.6 identifies the chosen passphrase gaya2026 and reports extraction.
 
